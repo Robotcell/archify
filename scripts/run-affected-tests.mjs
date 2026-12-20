@@ -34,7 +34,7 @@ const modeChecks = {
 const renderers = Object.fromEntries(Object.entries(modeChecks).map(([mode, checks]) =>
   [mode, [new RegExp(`^${mode}-`), ...shared, ...checks]]));
 const maintenance = [/^(cli(?:-|$)|guide$|brand-|workflow-migration)/];
-const githubAction = ['github-action', 'action-mirror-bundle'];
+const githubAction = ['github-action', 'action-mirror-bundle', 'path-boundary-contract'];
 const delivery = [
   /^(delivery-|finalize(?:-|$)|preview(?:-|$)|visual-check$|artifact-receipt|render-output|output-path$)/,
   'atomic-output-recovery', 'candidate-replacement', 'chrome-pipe-transport', 'meta-output-contract',
@@ -66,7 +66,7 @@ const testsByOwner = {
   site: ['gallery', 'generated-artifact-xml', 'cloudflare-output', 'cloudflare-deployment-workflow'],
   artifact: ['generated-artifact-xml'],
   delta: ['architecture-delta'],
-  pr: [/^(pr-|svg-bake|svg-export-|change-marks|export-svg)/, ...githubAction, 'excalidraw-export', 'return-link'],
+  pr: ['checks-touched', /^(pr-|svg-bake|svg-export-|change-marks|export-svg)/, ...githubAction, 'excalidraw-export', 'return-link'],
   schema: [/^(generate-validators|base-input-|v1-|workflow-migration|schema-)/, 'degraded', 'meta-output-contract',
     'new-type-translations', 'repair-receipt', 'return-link', 'feedback-links'],
   readme: ['readme-showcase', 'readme-support', 'cursor-onboarding', 'llms-txt', 'skill-metadata', 'preview-contract',

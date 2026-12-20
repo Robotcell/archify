@@ -144,6 +144,10 @@ test('action mirror is deterministic, minimal, and has valid Marketplace root me
   assert.equal(summaryA.totalBytes, entries.reduce((sum, [, , size]) => sum + size, 0));
 
   const files = entries.map(([rel]) => rel);
+  // Only the standalone audit ships from the PR package.
+  const audit = 'archify/pr/checks-touched.mjs';
+  assert.ok(files.includes(audit));
+  const otherFiles = files.filter(file => file !== audit);
   for (const forbidden of [
     /(^|\/)(?:website|docs|examples|references|test|viewer|\.github|node_modules)\//,
     /pnpm-lock\.yaml$/, /\.ts$/,
@@ -153,7 +157,7 @@ test('action mirror is deterministic, minimal, and has valid Marketplace root me
     /\/(?:three\.min\.js|atlas3d\.[^/]+)$/,
     /^archify\/modules\/code-analysis\/extract\/(?:go|rust|c|cpp)\//,
   ]) {
-    assert.deepEqual(files.filter(file => forbidden.test(file)), [], `Unexpected bundled files matching ${forbidden}`);
+    assert.deepEqual(otherFiles.filter(file => forbidden.test(file)), [], `Unexpected bundled files matching ${forbidden}`);
   }
   // Leave room for routine changes to the four parsers and architecture renderer.
   assert.ok(summaryA.fileCount <= 270, `Action mirror grew to ${summaryA.fileCount} files`);
