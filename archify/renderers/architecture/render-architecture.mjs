@@ -2,7 +2,7 @@ import { rendererContext, rendererEnv } from '../shared/renderer-context.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDiagramWithBrandMarks, renderDiagramHtml, writeDiagram } from '../shared/cli.mjs';
-import { rendererFailure, withIsolatedDiagnosticRecording } from '../shared/diagnostics.mjs';
+import { installRendererDiagnosticBoundary, rendererFailure, withIsolatedDiagnosticRecording } from '../shared/diagnostics.mjs';
 import { sameEntry } from '../shared/path-semantics.mjs';
 import { compileArchitecture } from './architecture-compiler.mjs';
 import { validateWithRepairs } from './architecture-repairs.mjs';
@@ -152,6 +152,7 @@ function stripLayoutFormatArgs(argv) {
 }
 
 export async function renderFile() {
+  if (!rendererContext()) installRendererDiagnosticBoundary();
   const runtime = rendererContext() ?? process;
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const layoutJsonMode = runtime.argv.includes('--layout-json');
